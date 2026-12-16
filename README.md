@@ -4,6 +4,10 @@ UsageBar shows how much of your weekly AI coding allowance you've used, right in
 the Mac menu bar. Click the icons to see shorter limits, reset countdowns, and
 whether you're using your allowance faster than time is passing.
 
+<p align="center">
+  <img src="docs/usagebar.png" width="300" alt="UsageBar showing Codex, Claude, and OpenCode Go usage bars, elapsed-time markers, and reset countdowns">
+</p>
+
 ## Read the menu bar
 
 From left to right, the icons represent **Codex**, **Claude**, and **OpenCode Go**.
