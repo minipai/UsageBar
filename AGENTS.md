@@ -12,8 +12,7 @@ Keep all app UI, tooltips, and status messages in English.
 
 Use the macOS Swift toolchain and the supplied zsh scripts. No Xcode project or Swift package is required.
 
-1. Run `./test.sh` for offline quota, elapsed-time, and reset tests. It compiles only
-   `Sources/Usage.swift`, `Sources/Reset.swift`, and `Tests/*.swift`.
+1. Run `./test.sh` for offline provider parsing, quota, elapsed-time, and reset tests.
 2. Run `./build.sh` to compile all app sources, copy the logos, and ad hoc sign
    and verify the app. This overwrites the installed bundle at `~/Applications/UsageBar.app`.
 3. Run `~/Applications/UsageBar.app/Contents/MacOS/UsageBar --check` to query
@@ -52,20 +51,19 @@ Use the macOS Swift toolchain and the supplied zsh scripts. No Xcode project or 
   Logo filenames match provider raw values. Keep `Logos/LICENSE.txt` with the assets.
 - `Sources/Usage.swift` holds quota math and formatting. Add regression cases
   to `Tests/main.swift` when changing weekly calculations.
-- `Sources/CodexBar.swift` runs `/opt/homebrew/bin/codexbar` with the same
-  provider/source pairs as Herdr's usage mod. Herdr is not a runtime dependency.
-  To diagnose one provider, run the matching command below. Use existing
-  sign-ins and keep credentials and raw account details out of logs and fixtures.
-
-  ```sh
-  /opt/homebrew/bin/codexbar usage --provider codex --source oauth --format json
-  /opt/homebrew/bin/codexbar usage --provider claude --source cli --format json
-  /opt/homebrew/bin/codexbar usage --provider opencodego --source api --format json
-  ```
-
-- `Sources/Codex.swift` falls back to unexpired Codex session records under
-  `$CODEX_HOME/sessions` (default `~/.codex/sessions`). These readings carry
-  an estimate marker (`≈`). Claude and Go rely on CodexBar.
+- `Sources/Codex.swift` queries the local Codex app server via
+  `account/rateLimits/read`. If that fails, use unexpired records under
+  `$CODEX_HOME/sessions` (default `~/.codex/sessions`) and mark estimates with `≈`.
+- `Sources/Claude.swift` compares the current account's `cachedUsageUtilization` in
+  `~/.claude.json` with the last in-memory reading. Use both unexpired windows
+  for up to 180 seconds before querying `/usage` in a temporary PTY. Never
+  reuse another account's data. Mark stale fallback values with `≈`.
+  Check terminal formatting and the all-models weekly section when the CLI changes.
+  Never send a model prompt or accept a trust dialog on the user's behalf.
+- `Sources/OpenCodeGo.swift` reads the active `opencode-go` credential from
+  `~/.local/share/opencode/opencode.db` in read-only mode. Send it only to
+  `https://opencode.ai/inference/go/v1/usage`. Never log credentials or commit
+  live responses. Use synthetic fixtures for tests.
 - `Sources/Reset.swift` parses ISO timestamps and Claude CLI descriptions.
   Resolve partial dates once when reading data, using the supplied time zone.
   Reject stale dates that would roll beyond the quota window. Cover midnight,

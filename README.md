@@ -39,11 +39,15 @@ and it resets in two days and eight hours.
 
 ## Install and launch
 
-You'll need an Apple silicon Mac running macOS 15 or later, Apple's Command Line
-Tools for building the app, and the [CodexBar CLI](https://github.com/steipete/CodexBar)
-at `/opt/homebrew/bin/codexbar`. Set up the services you use in CodexBar.
-UsageBar uses your existing Codex login, Claude Code CLI login, and OpenCode Go
-API configuration through CodexBar.
+You'll need an Apple silicon Mac running macOS 15 or later and Apple's Command
+Line Tools to build UsageBar. Sign in to the tools you use on this Mac.
+Each provider works independently.
+
+| Service | How UsageBar reads your limits |
+| --- | --- |
+| Codex | Asks the Codex CLI at `/opt/homebrew/bin/codex` for account limits. If unavailable, it looks for unexpired limits in local session logs. |
+| Claude | Reads the current account's usage in `~/.claude.json`. If readings are incomplete or at least three minutes old, UsageBar runs `/usage` with `~/.local/bin/claude` in safe mode from `~/.claude`. It remembers the result in memory for three minutes. |
+| OpenCode Go | Reads the active Go key from OpenCode's local database (`~/.local/share/opencode/opencode.db`) and sends it to OpenCode's official usage endpoint over HTTPS. |
 
 In Terminal, open the folder containing this README and run:
 
@@ -61,8 +65,8 @@ To uninstall, quit and move `~/Applications/UsageBar.app` to the Trash.
 | Display | What to do |
 | --- | --- |
 | `…` or `Loading…` | Leave the menu open while the provider responds. |
-| `≈` | Treat the value as an estimate. Codex can fall back to local session records. |
-| `—` or `Usage unavailable` | Check that CodexBar can read the account, then reopen the menu. Go needs both weekly and monthly readings. |
+| `≈` | Treat the value as an estimate. Codex can fall back to local session records. Claude can show older readings until their reset times if a refresh fails. |
+| `—` or `Usage unavailable` | Check your sign-in in the corresponding CLI and reopen the menu. Go needs both weekly and monthly readings. |
 | `Reset unknown` or `Awaiting update` | The reset time is missing or has passed. Reopen the menu to request a fresh reading. |
 
 ## License

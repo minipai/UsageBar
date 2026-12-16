@@ -1,6 +1,8 @@
 import Foundation
 
 testResets()
+testProviders()
+testClaudeCache()
 
 func testWeekly(_ weekly: Double, _ monthly: Double, expected: String) {
     let week = Meter(minutes: 10080, used: weekly, reset: nil)
@@ -31,4 +33,4 @@ for minutes in [0, -1] {
     let meter = Meter(minutes: minutes, used: 12, reset: now.addingTimeInterval(60))
     precondition(meter.elapsedFraction(at: now) == nil)
 }
-print("Usage, reset and elapsed time tests passed")
+print("Provider, usage, reset and elapsed time tests passed")

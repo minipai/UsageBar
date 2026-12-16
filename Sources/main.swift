@@ -84,3 +84,19 @@ final class UsageBar: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
 }
+
+extension Provider {
+    private static let claudeReader = ClaudeReader()
+
+    func read() -> [Meter] {
+        switch self {
+        case .codex:
+            let meters = liveCodexUsage()
+            return meters.isEmpty ? cachedCodexUsage() : meters
+        case .claude:
+            return Self.claudeReader.read()
+        case .go:
+            return goUsage()
+        }
+    }
+}
