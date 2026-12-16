@@ -37,6 +37,7 @@ Use the macOS Swift toolchain and the supplied zsh scripts. No Xcode project or 
   Use `5h`, `7d`, and `30d`. Use provider reset dates even for the monthly window.
 - Each progress bar has a neutral tick for the elapsed share of the reported window.
   Hide it for missing or expired resets. Crossing it does not change the bar color.
+  Use the accent color below 90%, orange from 90% to below 100%, and red at 100% or above.
 - Refresh on launch, wake, menu open, and every three minutes. Keep provider
   reads independent and skip overlapping reads for the same provider.
   The one-second menu timer updates countdowns and ticks only. Keep **Quit UsageBar**

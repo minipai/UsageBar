@@ -31,7 +31,8 @@ and it resets in two days and eight hours.
 
 - The **filled bar** shows usage. The **thin vertical tick** shows elapsed time.
   If the fill extends past the tick, you're using your allowance faster than
-  an even pace. The tick disappears when the reset time is unknown or has passed.
+  an even pace. The bar turns orange at 90% and red at 100%.
+  The tick disappears when the reset time is unknown or has passed.
 - `5h`, `7d`, and `30d` label the five-hour, weekly, and monthly limits.
   Each countdown uses the provider's reset time.
 - UsageBar refreshes when it starts, when your Mac wakes, every three minutes,

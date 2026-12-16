@@ -108,7 +108,11 @@ final class MeterView: NSView {
         path.addClip()
         var fill = track
         fill.size.width *= max(0, min(1, meter.used / 100))
-        (meter.used >= 90 ? NSColor.systemOrange : NSColor.controlAccentColor).setFill()
+        switch meter.used {
+        case 100...: NSColor(srgbRed: 0.75, green: 0.29, blue: 0.27, alpha: 1).setFill()
+        case 90...: NSColor(srgbRed: 0.79, green: 0.51, blue: 0.22, alpha: 1).setFill()
+        default: NSColor.controlAccentColor.setFill()
+        }
         fill.fill()
         NSGraphicsContext.restoreGraphicsState()
 
