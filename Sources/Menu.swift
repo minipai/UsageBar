@@ -25,7 +25,9 @@ enum UsageMenu {
 
     private static func header(_ provider: Provider, _ logo: NSImage) -> NSMenuItem {
         let header = NSMenuItem()
-        let view = NSView(frame: NSRect(x: 0, y: 0, width: 300, height: 26))
+        let view = ProviderHeaderView(frame: NSRect(x: 0, y: 0, width: 300, height: 26))
+        view.openUsage = { NSWorkspace.shared.open(provider.usageURL) }
+        view.toolTip = "Open usage page"
         let icon = NSImageView(image: logo)
         icon.frame = NSRect(x: 14, y: 5, width: 16, height: 16)
         icon.contentTintColor = .labelColor
@@ -60,6 +62,19 @@ enum UsageMenu {
         }
         image.isTemplate = true
         return image
+    }
+}
+
+final class ProviderHeaderView: NSView {
+    var openUsage: (() -> Void)?
+
+    override func mouseDown(with event: NSEvent) {
+        openUsage?()
+        enclosingMenuItem?.menu?.cancelTracking()
+    }
+
+    override func resetCursorRects() {
+        addCursorRect(bounds, cursor: .pointingHand)
     }
 }
 

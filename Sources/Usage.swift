@@ -7,6 +7,14 @@ enum Provider: String, CaseIterable {
 
     var name: String { self == .go ? "OpenCode Go" : rawValue }
 
+    var usageURL: URL {
+        switch self {
+        case .codex: URL(string: "https://chatgpt.com/settings/usage")!
+        case .claude: URL(string: "https://claude.ai/settings/usage")!
+        case .go: URL(string: "https://opencode.ai/console/workspace")!
+        }
+    }
+
     func weeklyPercent(_ meters: [Meter]) -> String {
         guard let week = meters.first(where: { $0.minutes == 10080 }) else { return "—" }
         guard self == .go else { return week.percent }

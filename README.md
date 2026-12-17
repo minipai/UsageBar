@@ -25,7 +25,8 @@ The separate 5-hour limit can still pause usage sooner.
 
 ## Check your pace
 
-Click the menu bar to see each provider's limits. A row such as
+Click the menu bar to see each provider's limits. Click a provider's name or
+icon to open its usage page in your browser. A row such as
 `7d  Resets in 2d 8h    45%` means you've used 45% of your weekly allowance
 and it resets in two days and eight hours.
 
